@@ -21,6 +21,7 @@ else
     # Else
     export EDITOR=vim
 fi
+export SUDO_EDITOR=$EDITOR  # sudo -e 도 내 nvim 설정으로
 
 export FZF_TMUX=1
 export PATH="/usr/local/sbin:$PATH"
