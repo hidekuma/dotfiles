@@ -25,7 +25,6 @@ jobs:
             zshrc
             zsh_profile
             zsh_profile.m1
-            zsh_profile.window
 
   zsh-syntax:
     runs-on: ubuntu-latest
@@ -35,7 +34,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y zsh
       - name: Check zsh syntax (zsh -n)
         run: |
-          for f in zshrc zsh_profile zsh_profile.m1 zsh_profile.window; do
+          for f in zshrc zsh_profile zsh_profile.m1; do
             if [ -f "$f" ]; then
               echo "Checking $f..."
               zsh -n "$f"

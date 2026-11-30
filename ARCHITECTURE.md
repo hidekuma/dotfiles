@@ -2,7 +2,7 @@
 
 ## 1. System Overview
 
-A personal dotfiles repository that manages development environment configuration across macOS and Linux. It provides reproducible setup for shell (Zsh), editor (Neovim), terminal multiplexer (tmux), keyboard customization (Karabiner), and AI coding assistants (Claude Code, OpenCode). The core value proposition is **one-command environment replication** — clone the repo and run a setup script to get a fully configured development workstation.
+A personal dotfiles repository that manages development environment configuration across macOS and Linux. It provides reproducible setup for shell (Zsh), editor (Neovim), terminal multiplexer (tmux), keyboard customization (Karabiner), and AI coding assistant (Claude Code). The core value proposition is **one-command environment replication** — clone the repo and run a setup script to get a fully configured development workstation.
 
 ## 2. High-Level Architecture
 
@@ -15,9 +15,8 @@ graph TB
         NVIM["nvim/<br/>Lua-based Neovim"]
         BIN["bin/<br/>Install Scripts"]
         CLAUDE["claude/<br/>Claude Code Config"]
-        OPENCODE["opencode/<br/>OpenCode Config"]
         KB["karabiner.json<br/>Keyboard Mods"]
-        MISC["vimrc, ideavimrc<br/>pypirc, django/"]
+        MISC["ideavimrc<br/>pypirc, django/"]
     end
 
     subgraph "Target System (~)"
@@ -42,10 +41,8 @@ graph TB
 |-------|-----------|-------|
 | Shell | Zsh + Oh-My-Zsh | Theme: bira, plugins: git, syntax-highlighting, autosuggestions, fzf |
 | Editor | Neovim (Lua config) | Packer plugin manager, Mason LSP, Treesitter, Telescope |
-| Legacy Editor | Vim (vimrc) | ~28KB vimrc, kept for compatibility |
 | Terminal Mux | tmux | TPM plugin manager, vim-tmux-navigator integration |
 | AI - Claude | Claude Code CLI | oh-my-claudecode, everything-claude-code, context7, 11 plugins |
-| AI - OpenCode | OpenCode | Separate config with MCP tools, agent skills |
 | Keyboard | Karabiner-Elements | ESC → English input switch |
 | IDE | JetBrains (IdeaVim) | ideavimrc for Vim emulation |
 | Package Mgr | Homebrew (macOS), apt/dnf/yum (Linux) | Detected automatically by setup scripts |
@@ -60,7 +57,6 @@ graph TB
   - `zshrc` — Oh-My-Zsh bootstrap, plugin list, SDKMAN/fzf init
   - `zsh_profile` — Intel Mac profile (pyenv, nvm, Go, aliases)
   - `zsh_profile.m1` — Apple Silicon profile (Homebrew at `/opt/homebrew`)
-  - `zsh_profile.window` — WSL-specific overrides
 - **Pattern**: `zshrc` sources `~/.zsh_profile` + `~/.zsh_profile.custom` for layered config
 
 ### Neovim (`nvim/`)
@@ -91,11 +87,6 @@ graph TB
 - **Key files**: `install-*.sh` for nvm, pyenv, tmux, zsh, fonts, fzf, rbenv, sdkman, nvim, vimplug
 - **Subfolders**: `bin/fzf/`, `bin/rbenv/`, `bin/git/`, `bin/init-mac/`
 - **Pattern**: Each script is self-contained, idempotent where possible
-
-### OpenCode (`opencode/`)
-
-- **Responsibility**: Alternative AI coding assistant config
-- **Key files**: `opencode/MODES.md`, `opencode/OPTIMIZATION.md`, `opencode/commands/`, `opencode/rules/`
 
 ## 5. Data Flow
 

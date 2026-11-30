@@ -2,7 +2,7 @@
 
 ## Goal
 
-Maintain and improve a personal dotfiles repository that manages development environment configuration (Zsh, Neovim, tmux, Claude Code, OpenCode, Karabiner) across macOS and Linux.
+Maintain and improve a personal dotfiles repository that manages development environment configuration (Zsh, Neovim, tmux, Claude Code, Karabiner) across macOS and Linux.
 
 ## Previous Sessions (1-10)
 
