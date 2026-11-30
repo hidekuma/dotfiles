@@ -22,6 +22,13 @@ else
     export EDITOR=vim
 fi
 export SUDO_EDITOR=$EDITOR  # sudo -e 도 내 nvim 설정으로
+# sudo vi/vim/nvim <파일> 은 sudo -e 로 (내 nvim 설정, ~ 에 root 소유 파일 안 생김)
+sudo() {
+    case "$1" in
+        vi|vim|nvim) shift; command sudo -e "$@" ;;
+        *) command sudo "$@" ;;
+    esac
+}
 
 export FZF_TMUX=1
 export PATH="/usr/local/sbin:$PATH"
