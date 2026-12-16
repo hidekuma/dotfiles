@@ -138,7 +138,7 @@ alias qssh2="ssh -o ProxyCommand='qpctl ssh-proxy %r %h %p gw-dr.kakaosecure.net
 unalias qssh 2>/dev/null
 function qssh {
   local term=$TERM
-  [[ "$*" == *craft-web2* ]] && term=xterm-256color
+  [[ "$*" == *craft-web2* || "$*" == *craft-batch* ]] && term=xterm-256color
   TERM=$term ssh -o ProxyCommand='qpctl ssh-proxy %r %h %p gw.kakaosecure.net' \
     -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "$@"
 }
