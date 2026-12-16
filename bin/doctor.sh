@@ -98,7 +98,7 @@ if $CHECK_SECRETS; then
   [ -d "$HOME/.ssh" ] && [ -n "$(ls -A "$HOME/.ssh" 2>/dev/null)" ] && pass "~/.ssh 있음" || fail "~/.ssh 비어있음 — SSH 키 생성/이전 필요"
   [ -f "$HOME/.aws/credentials" ] || [ -f "$HOME/.aws/config" ] && pass "~/.aws 있음" || warn "~/.aws 없음"
   [ -e "$HOME/.claude.json" ] && pass "~/.claude.json 있음" || warn "~/.claude.json 없음"
-  ssh -T git@github.com -o StrictHostKeyChecking=no -o ConnectTimeout=5 2>&1 | grep -q "successfully authenticated" \
+  grep -q "successfully authenticated" < <(ssh -T git@github.com -o StrictHostKeyChecking=no -o ConnectTimeout=5 2>&1) \
     && pass "github.com SSH 인증 OK" || warn "github.com SSH 인증 안 됨 (키 등록 필요)"
 fi
 

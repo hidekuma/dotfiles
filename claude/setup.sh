@@ -124,7 +124,7 @@ backup_existing() {
     fi
 
     mkdir -p "$backup_dir"
-    cp -r "$CLAUDE_HOME"/* "$backup_dir/" 2>/dev/null || true
+    cp -R "$CLAUDE_HOME"/* "$backup_dir/" 2>/dev/null || true
     log_success "백업 완료: $backup_dir"
 }
 

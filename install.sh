@@ -200,7 +200,7 @@ setup_runtime() {
   if [ -s "$(brew --prefix nvm 2>/dev/null)/nvm.sh" ]; then
     # shellcheck source=/dev/null
     . "$(brew --prefix nvm)/nvm.sh"
-    if ! nvm ls --no-colors 2>/dev/null | grep -q 'lts'; then
+    if ! grep -q 'lts' < <(nvm ls --no-colors 2>/dev/null); then
       nvm install --lts
     fi
     nvm alias default 'lts/*' >/dev/null 2>&1 || true
