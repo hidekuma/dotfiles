@@ -181,7 +181,6 @@
     "typescript-lsp@claude-plugins-official": true,
     "commit-commands@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
-    "dx@ykdojo": true,
     "pyright-lsp@claude-plugins-official": true,
     "claude-hud@claude-hud": true,
     "oh-my-claudecode@omc": true,

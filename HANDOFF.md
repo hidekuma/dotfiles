@@ -46,7 +46,7 @@ Maintain and improve a personal dotfiles repository that manages development env
 | `install.sh` | Unified bootstrap (symlinks, zsh, nvim, tmux, claude, tools) |
 | `claude/setup.sh` | Claude Code installer (plugins, LSP, symlinks) |
 | `claude/settings.json` | Permissions, hooks, plugins |
-| `claude/commands/` | Slash commands (rhandoff 등) |
+| `claude/commands/` | Slash commands |
 | `tmux.conf` | tmux 설정 |
 | `nvim/init.lua` | Neovim module loader (27 modules) |
 | `nvim/lua/user/plugins.lua` | lazy.nvim plugin specs (~50 plugins) |
