@@ -172,7 +172,7 @@
       "Bash(chown:*)"
     ]
   },
-  "model": "fable",
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
