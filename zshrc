@@ -112,4 +112,4 @@ export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-eval "$(/opt/homebrew/bin/brew shellenv)"
+[ -n "$HOMEBREW_PREFIX" ] || eval "$(/opt/homebrew/bin/brew shellenv)"  # 이미 됐으면 다시 안 함(nvm node 가 PATH 앞에 남게)
