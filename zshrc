@@ -107,9 +107,5 @@ if [ -f ~/.zsh_profile.custom ]; then
     . ~/.zsh_profile.custom
 fi
 
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 [ -n "$HOMEBREW_PREFIX" ] || eval "$(/opt/homebrew/bin/brew shellenv)"  # 이미 됐으면 다시 안 함(nvm node 가 PATH 앞에 남게)

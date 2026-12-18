@@ -54,7 +54,7 @@ graph TB
 
 - **Responsibility**: Shell environment, PATH, aliases, prompt
 - **Key files**:
-  - `zshrc` — Oh-My-Zsh bootstrap, plugin list, SDKMAN/fzf init
+  - `zshrc` — Oh-My-Zsh bootstrap, plugin list, fzf init
   - `zsh_profile` — Intel Mac profile (pyenv, nvm, Go, aliases)
   - `zsh_profile.m1` — Apple Silicon profile (Homebrew at `/opt/homebrew`)
 - **Pattern**: `zshrc` sources `~/.zsh_profile` + `~/.zsh_profile.custom` for layered config
@@ -84,7 +84,7 @@ graph TB
 ### Install Scripts (`bin/`)
 
 - **Responsibility**: One-off tool installation
-- **Key files**: `install-*.sh` for nvm, pyenv, tmux, zsh, fonts, fzf, rbenv, sdkman, nvim, vimplug
+- **Key files**: `install-*.sh` for nvm, pyenv, tmux, zsh, fonts, fzf, rbenv, nvim, vimplug
 - **Subfolders**: `bin/fzf/`, `bin/rbenv/`, `bin/git/`, `bin/init-mac/`
 - **Pattern**: Each script is self-contained, idempotent where possible
 
@@ -106,7 +106,7 @@ flowchart LR
     L --> M[Install tmux plugins via TPM]
 ```
 
-**Shell startup flow**: `zshrc` → Oh-My-Zsh init → plugins → `~/.zsh_profile` → `~/.zsh_profile.custom` → SDKMAN → fzf
+**Shell startup flow**: `zshrc` → Oh-My-Zsh init → plugins → `~/.zsh_profile` → `~/.zsh_profile.custom` → fzf
 
 **Neovim startup flow**: `init.lua` → compat check → Packer plugins → options → keymaps → autocommands → LSP/cmp → Telescope/fzf → UI modules → WhichKey
 
@@ -133,7 +133,6 @@ No persistent data model. This project manages **configuration as code**:
 | Claude Code CLI | Bidirectional | Plugin management, slash commands |
 | MCP Servers | Outbound | context7 (docs), serena (code analysis), oh-my-claudecode (LSP/AST) |
 | Karabiner-Elements | Local | Keyboard modification daemon |
-| SDKMAN | Outbound | JVM toolchain management |
 | pyenv/nvm/rbenv | Outbound | Language version management |
 
 ## 8. Infrastructure & Deployment
@@ -158,7 +157,7 @@ No persistent data model. This project manages **configuration as code**:
 
 ## 10. Performance Characteristics
 
-- **Shell startup**: Oh-My-Zsh + 4 plugins + SDKMAN + fzf + pyenv/nvm lazy loading via `zsh_profile`
+- **Shell startup**: Oh-My-Zsh + 4 plugins + fzf + pyenv/nvm lazy loading via `zsh_profile`
 - **Neovim startup**: `impatient.nvim` caches Lua modules for faster load; ~60 plugins loaded
 - **tmux**: `escape-time 10` for minimal input latency; history limited to 3000 lines
 - **Claude Code**: Status line via external node process (`omc-hud.mjs`); hook commands use inline Node.js for low overhead

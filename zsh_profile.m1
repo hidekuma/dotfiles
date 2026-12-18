@@ -14,8 +14,6 @@ fi
 [ -z ${PLATFORM+x}  ] && export PLATFORM=$(uname -s)
 if [ "$PLATFORM" = 'Darwin'  ]; then
     # MAC
-    # mysql
-    # export PATH="/usr/local/opt/mysql@5.7/bin:$PATH"
     export EDITOR=nvim
 else
     # Else
@@ -44,14 +42,6 @@ _load_pyenv() {
 }
 
 pyenv() { _load_pyenv; pyenv "$@" }
-
-# Rbenv (Ruby)
-# export PATH="$HOME/.rbenv/bin:$PATH"
-# eval "$(rbenv init -)"
-
-# Jenv (Java)
-# export PATH="$HOME/.jenv/bin:$PATH"
-# eval "$(jenv init -)"
 
 # Nvm (Node Version Manager) — lazy loaded for fast startup
 export NVM_DIR="$HOME/.nvm"
@@ -91,15 +81,6 @@ done
 # claude
 export ENABLE_EXPERIMENTAL_MCP_CLI=true
 
-### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-# export PATH="/Users/joseph/.rd/bin:$PATH"
-### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
-
-# OPEN AI
-# export OPENAI_API_HOST="api.openai.com"
-
-# source /usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-
 # Aliases
 alias vi=$EDITOR
 alias vim=$EDITOR
@@ -111,8 +92,6 @@ alias tfp='terraform plan'
 alias tfw='terraform workspace'
 alias tfi='terraform import'
 alias tfs='terraform state'
-# alias dkr=nerdctl
-# alias dkrp='nerdctl compose'
 alias ws='cd ~/Documents/workspace'
 alias joto='cd ~/Documents/workspace/jotokki'
 alias dotfiles='cd ~/dotfiles'
@@ -127,12 +106,10 @@ alias lg="lazygit"
 # claude
 alias c='claude'
 alias cw='claude --worktree'
-alias cds='claude -dangerously-skip-permissions'
 
 # Querypie
 alias qscp="scp -o ProxyCommand='qpctl ssh-proxy %r %h %p gw.kakaosecure.net' -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
 alias qscp2="scp -o ProxyCommand='qpctl ssh-proxy %r %h %p gw-dr.kakaosecure.net' -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
-# alias qssh="ssh -o ProxyCommand='qpctl ssh-proxy %r %h %p gw.kakaosecure.net' -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
 alias qssh2="ssh -o ProxyCommand='qpctl ssh-proxy %r %h %p gw-dr.kakaosecure.net' -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
 
 unalias qssh 2>/dev/null
@@ -158,13 +135,3 @@ bindkey "^[e" end-of-line
 # iterm2 > preference > key mapping > option + [left | right] -> send [D | C]
 bindkey "^[D" backward-word # ⌥←
 bindkey "^[C" forward-word # ⌥→
-
-## Ctags
-# alias ctagsphp='ctags -R --fields=+aimlS --languages=php'
-# alias ctagspy="ctags -R --fields=+l --languages=python --python-kinds=-iv -f ./tags . $(python -c "import os, sys; print(' '.join('{}'.format(d) for d in sys.path if os.path.isdir(d)))")"
-
-# GCP
-# The next line updates PATH for the Google Cloud SDK.
-# if [ -f '/Users/hidekuma/Documents/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/hidekuma/Documents/google-cloud-sdk/path.zsh.inc'; fi
-# The next line enables shell command completion for gcloud.
-# if [ -f '/Users/hidekuma/Documents/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/hidekuma/Documents/google-cloud-sdk/completion.zsh.inc'; fi

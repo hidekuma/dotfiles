@@ -20,7 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/hidekuma/dotfiles/main/bootstrap.sh
 | 5 | 심볼릭 링크 (zshrc / zsh_profile / tmux.conf / nvim) |
 | 6 | oh-my-zsh + 플러그인, tmux TPM |
 | 7 | Neovim: python provider venv + lazy.nvim 플러그인 headless 설치 |
-| 8 | node(nvm LTS) + npm 전역툴(prettierd, eslint_d, neovim), virtualenvwrapper, SDKMAN |
+| 8 | node(nvm LTS) + npm 전역툴(prettierd, eslint_d, neovim), virtualenvwrapper |
 | 9 | Claude Code 설정 링크 |
 | 10 | `doctor.sh` 로 결과 점검 |
 

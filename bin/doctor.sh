@@ -79,7 +79,6 @@ for p in zsh-syntax-highlighting zsh-autosuggestions; do
   [ -d "$HOME/.oh-my-zsh/custom/plugins/$p" ] && pass "plugin: $p" || fail "plugin 없음: $p"
 done
 [ -d "$HOME/.tmux/plugins/tpm" ] && pass "tmux TPM" || fail "TPM 없음"
-[ -d "$HOME/.sdkman" ] && pass "SDKMAN" || warn "SDKMAN 없음"
 
 head_ "GUI 설정"
 check_link "$HOME/.config/karabiner" "$DOTFILES/karabiner"

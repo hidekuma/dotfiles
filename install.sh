@@ -220,13 +220,6 @@ setup_runtime() {
     ok "virtualenvwrapper already installed"
   fi
 
-  # SDKMAN (zshrc 마지막에서 source 함)
-  if [ ! -d "$HOME/.sdkman" ]; then
-    curl -s "https://get.sdkman.io" | bash || warn "SDKMAN 설치 실패"
-  else
-    ok "SDKMAN already installed"
-  fi
-
   ok "Runtimes done"
 }
 
@@ -305,7 +298,7 @@ Components (default: brew symlinks zsh nvim tmux claude runtime gui):
   nvim        Neovim + python provider + lazy.nvim 플러그인
   tmux        tmux + TPM
   claude      Claude Code (--minimal)
-  runtime     node(nvm) / virtualenvwrapper / SDKMAN / npm 전역툴
+  runtime     node(nvm) / virtualenvwrapper / npm 전역툴
   gui         Karabiner 심볼릭 링크 + iTerm2 설정 폴더 지정
   tools       CLI tools (fzf, rg, bat, lsd, lazygit)
 
