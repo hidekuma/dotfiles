@@ -208,7 +208,6 @@
     "context7@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
     "claude-hud@claude-hud": true,
-    "oh-my-claudecode@omc": true,
     "codex@openai-codex": true,
     "telegram@claude-plugins-official": false,
     "ponytail@ponytail": true,
@@ -226,12 +225,6 @@
       "source": {
         "source": "github",
         "repo": "openai/codex-plugin-cc"
-      }
-    },
-    "omc": {
-      "source": {
-        "source": "github",
-        "repo": "Yeachan-Heo/oh-my-claudecode"
       }
     },
     "agricidaniel-claude-obsidian": {
