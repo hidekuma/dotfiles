@@ -30,6 +30,7 @@ FORCE_INSTALL=false
 DRY_RUN=false
 UNINSTALL=false
 MINIMAL=false
+PLUGINS_ONLY=false
 VERBOSE=false
 
 # 환경 변수
@@ -143,6 +144,7 @@ create_symlinks() {
         "settings.json"
         "CLAUDE.md"
         "commands"
+        "hooks"
     )
 
     for item in "${items[@]}"; do
@@ -194,6 +196,7 @@ remove_symlinks() {
         "settings.json"
         "CLAUDE.md"
         "commands"
+        "hooks"
     )
 
     for item in "${items[@]}"; do
@@ -239,42 +242,48 @@ install_lsp() {
     fi
 }
 
+# 플러그인 목록의 정본은 settings.json 이다: extraKnownMarketplaces 를 추가하고 enabledPlugins 중 true 인 것을 설치한다.
+# 이미 설치된 것은 건너뛴다. 세션 시작 훅(hooks/settings-sync.sh)이 빠진 게 있으면 --plugins 로 부른다.
 install_plugins() {
     if ! check_claude_cli; then
         log_warn "Claude CLI가 없어 플러그인 설치를 건너뜁니다"
         return
     fi
-
-    log_info "Marketplace 추가 중..."
-
-    if [[ "$DRY_RUN" == true ]]; then
-        log_dry "claude plugin marketplace add https://github.com/anthropics/claude-plugins-official"
-        log_dry "claude plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode"
-    else
-        claude plugin marketplace add https://github.com/anthropics/claude-plugins-official 2>/dev/null || true
-        claude plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode 2>/dev/null || true
-        log_success "  → Marketplace 추가 완료"
+    if ! command -v jq &> /dev/null; then
+        log_warn "jq가 없어 플러그인 설치를 건너뜁니다"
+        return
     fi
 
+    local settings="$DOTFILES_CLAUDE_DIR/settings.json"
+    local installed="$CLAUDE_HOME/plugins/installed_plugins.json"
+    local known="$CLAUDE_HOME/plugins/known_marketplaces.json"
+
+    log_info "Marketplace 추가 중..."
+    local name repo
+    while IFS=$'\t' read -r name repo; do
+        [[ -z "$name" ]] && continue
+        if jq -e --arg n "$name" 'has($n)' "$known" &> /dev/null; then
+            log_verbose "이미 있음: $name"
+        elif [[ "$DRY_RUN" == true ]]; then
+            log_dry "claude plugin marketplace add $repo"
+        else
+            claude plugin marketplace add "$repo" 2>/dev/null || log_warn "  ✗ $name ($repo)"
+            log_success "  → $name"
+        fi
+    done < <(jq -r '.extraKnownMarketplaces // {} | to_entries[] | select(.value.source.source == "github") | [.key, .value.source.repo] | @tsv' "$settings")
+
     log_info "플러그인 설치 중..."
-
-    # 플러그인 목록
-    local plugins=(
-        "oh-my-claudecode@omc"
-        "typescript-lsp@claude-plugins-official"
-        "commit-commands@claude-plugins-official"
-        "context7@claude-plugins-official"
-        "pyright-lsp@claude-plugins-official"
-    )
-
-    for plugin in "${plugins[@]}"; do
-        if [[ "$DRY_RUN" == true ]]; then
+    local plugin
+    while IFS= read -r plugin; do
+        [[ -z "$plugin" ]] && continue
+        if jq -e --arg p "$plugin" '.plugins[$p]' "$installed" &> /dev/null; then
+            log_verbose "이미 설치됨: $plugin"
+        elif [[ "$DRY_RUN" == true ]]; then
             log_dry "claude plugin install $plugin"
         else
-            claude plugin install "$plugin" 2>/dev/null || true
-            log_success "  → $plugin"
+            claude plugin install "$plugin" 2>/dev/null && log_success "  → $plugin" || log_warn "  ✗ $plugin"
         fi
-    done
+    done < <(jq -r '.enabledPlugins // {} | to_entries[] | select(.value) | .key' "$settings")
 }
 
 verify_installation() {
@@ -287,6 +296,7 @@ verify_installation() {
         "settings.json"
         "CLAUDE.md"
         "commands"
+        "hooks"
     )
 
     echo ""
@@ -334,6 +344,7 @@ show_help() {
   -n, --dry-run     실제 변경 없이 수행할 작업 출력
   -u, --uninstall   심볼릭 링크 제거
   -m, --minimal     심볼릭 링크만 생성 (LSP, 플러그인 설치 제외)
+  -p, --plugins     settings.json 기준으로 빠진 마켓플레이스·플러그인만 설치
   -v, --verbose     상세 로그 출력
 
 예시:
@@ -348,6 +359,7 @@ show_help() {
   dotfiles/claude/settings.json  →  ~/.claude/settings.json
   dotfiles/claude/CLAUDE.md      →  ~/.claude/CLAUDE.md
   dotfiles/claude/commands/      →  ~/.claude/commands/
+  dotfiles/claude/hooks/         →  ~/.claude/hooks/   (settings-sync.sh: settings.json PC 간 자동 동기화)
 
 주의사항:
   • claude.json은 심볼릭 링크되지 않습니다 (로컬 전용, 민감정보 포함)
@@ -378,6 +390,10 @@ parse_args() {
                 ;;
             -m|--minimal)
                 MINIMAL=true
+                shift
+                ;;
+            -p|--plugins)
+                PLUGINS_ONLY=true
                 shift
                 ;;
             -v|--verbose)
@@ -415,6 +431,11 @@ main() {
 
     # 2. Claude CLI 확인
     check_claude_cli || true
+
+    if [[ "$PLUGINS_ONLY" == true ]]; then
+        install_plugins
+        exit 0
+    fi
 
     # 3. Uninstall 모드
     if [[ "$UNINSTALL" == true ]]; then
